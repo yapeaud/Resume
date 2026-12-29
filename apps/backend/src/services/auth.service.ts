@@ -1,13 +1,12 @@
+import type { ChangePasswordInput, LoginInput, PublicUser } from '@portfolio/shared';
 import { createHash, randomBytes } from 'node:crypto';
 import { UnauthorizedError, ValidationError } from '../errors/app-error';
 import type { SessionRepository } from '../repositories/session.repository';
 import type { UserRepository } from '../repositories/user.repository';
-import type { ChangePasswordInput, LoginInput } from '../validators/auth.validator';
 import type { PasswordHasher } from './password-hasher';
 
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
 
-export type PublicUser = { id: string; email: string };
 export type AuthenticatedSession = { id: string; user: PublicUser };
 export type LoginResult = { token: string; expiresAt: Date; user: PublicUser };
 

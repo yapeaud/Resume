@@ -1,3 +1,4 @@
+import type { Pagination } from '@portfolio/shared';
 import { randomUUID } from 'node:crypto';
 import type { ContactMessage, Project, Session, User } from '../../generated/prisma/client';
 import { ConflictError } from '../../src/errors/app-error';
@@ -6,7 +7,7 @@ import type { ProjectRepository } from '../../src/repositories/project.repositor
 import type { SessionRepository } from '../../src/repositories/session.repository';
 import type { UserRepository } from '../../src/repositories/user.repository';
 import type { PasswordHasher } from '../../src/services/password-hasher';
-import type { Page, Pagination } from '../../src/validators/common.validator';
+import type { Page } from '../../src/repositories/page';
 
 /** Hachage factice : argon2 est volontairement lent et testé en intégration. */
 export const fakeHasher: PasswordHasher = {

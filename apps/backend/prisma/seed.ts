@@ -1,10 +1,9 @@
 import 'dotenv/config';
+import { emailSchema, newPasswordSchema } from '@portfolio/shared';
 import { z } from 'zod';
 import { loadEnv } from '../src/config/env';
 import { createPrismaClient } from '../src/config/prisma';
 import { argon2Hasher } from '../src/services/password-hasher';
-import { newPasswordSchema } from '../src/validators/auth.validator';
-import { emailSchema } from '../src/validators/common.validator';
 
 const admin = z
   .object({ ADMIN_EMAIL: emailSchema, ADMIN_PASSWORD: newPasswordSchema })

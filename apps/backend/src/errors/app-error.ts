@@ -1,4 +1,4 @@
-export type ErrorDetail = { path: string; message: string };
+import type { ErrorDetail } from '@portfolio/shared';
 
 /** Erreur attendue, dont le message peut être renvoyé au client. */
 export class AppError extends Error {

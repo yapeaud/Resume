@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { paginationQuery } from './common.validator';
+import { paginationQuery } from './common';
 
 // Limiter le protocole empêche d'enregistrer des liens « javascript: ».
 const httpUrl = z.url({ protocol: /^https?$/ }).max(2048);

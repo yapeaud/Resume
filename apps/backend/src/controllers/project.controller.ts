@@ -1,13 +1,13 @@
-import { validated } from '../middlewares/validated';
-import type { ProjectService } from '../services/project.service';
-import { idParams } from '../validators/common.validator';
 import {
   adminProjectsQuery,
   createProjectBody,
+  idParams,
   publicProjectsQuery,
   slugParams,
   updateProjectBody,
-} from '../validators/project.validator';
+} from '@portfolio/shared';
+import { validated } from '../middlewares/validated';
+import type { ProjectService } from '../services/project.service';
 import { paginated } from './paginated';
 
 export function createProjectController(projects: ProjectService) {

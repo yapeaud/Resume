@@ -1,7 +1,8 @@
+import type { Pagination } from '@portfolio/shared';
 import type { PrismaClient, Project } from '../../generated/prisma/client';
 import { ConflictError } from '../errors/app-error';
-import type { Page, Pagination } from '../validators/common.validator';
 import { isUniqueViolation, nullIfMissing } from './prisma-errors';
+import type { Page } from './page';
 
 export type ProjectFilter = Partial<Pick<Project, 'status' | 'featured'>>;
 export type ProjectChanges = Partial<Omit<Project, 'id' | 'createdAt' | 'updatedAt'>>;

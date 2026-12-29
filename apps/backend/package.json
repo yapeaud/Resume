@@ -8,7 +8,7 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "prisma generate && npm run typecheck && esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --sourcemap --outfile=dist/server.js",
+    "build": "prisma generate && npm run typecheck && esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --packages=external --alias:@portfolio/shared=../../packages/shared/index.ts --sourcemap --outfile=dist/server.js",
     "start": "node --enable-source-maps dist/server.js",
     "typecheck": "tsc",
     "lint": "oxlint --deny-warnings src tests prisma",
@@ -20,6 +20,7 @@
     "db:seed": "prisma db seed"
   },
   "dependencies": {
+    "@portfolio/shared": "*",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@types/swagger-ui-express": "^4.1.8",

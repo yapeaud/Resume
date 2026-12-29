@@ -8,6 +8,5 @@ export const paginationQuery = z.object({
 });
 
 export type Pagination = z.infer<typeof paginationQuery>;
-export type Page<T> = { items: T[]; total: number };
 
-export const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
+export const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email('Adresse email invalide'));

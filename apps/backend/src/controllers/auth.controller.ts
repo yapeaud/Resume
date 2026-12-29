@@ -1,8 +1,8 @@
+import { changePasswordBody, loginBody } from '@portfolio/shared';
 import type { CookieOptions, RequestHandler } from 'express';
 import { currentSession, readSessionToken, SESSION_COOKIE } from '../middlewares/authenticate';
 import { validated } from '../middlewares/validated';
 import type { AuthService } from '../services/auth.service';
-import { changePasswordBody, loginBody } from '../validators/auth.validator';
 
 export function createAuthController(auth: AuthService, secureCookies: boolean) {
   const cookieOptions: CookieOptions = {

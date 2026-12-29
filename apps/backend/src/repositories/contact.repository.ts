@@ -1,6 +1,7 @@
+import type { Pagination } from '@portfolio/shared';
 import type { ContactMessage, MessageStatus, PrismaClient } from '../../generated/prisma/client';
-import type { Page, Pagination } from '../validators/common.validator';
 import { nullIfMissing } from './prisma-errors';
+import type { Page } from './page';
 
 export type NewMessage = Pick<ContactMessage, 'name' | 'email' | 'subject' | 'body'>;
 

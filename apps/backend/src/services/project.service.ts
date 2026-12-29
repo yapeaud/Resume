@@ -1,22 +1,18 @@
-import type { Project } from '../../generated/prisma/client';
-import { NotFoundError, ValidationError } from '../errors/app-error';
-import type { ProjectRepository } from '../repositories/project.repository';
-import type { Page } from '../validators/common.validator';
 import type {
   AdminProjectsQuery,
   CreateProjectInput,
+  PublicProject,
   PublicProjectsQuery,
+  PublicProjectSummary,
   UpdateProjectInput,
-} from '../validators/project.validator';
+} from '@portfolio/shared';
+import type { Project } from '../../generated/prisma/client';
+import { NotFoundError, ValidationError } from '../errors/app-error';
+import type { ProjectRepository } from '../repositories/project.repository';
 import { slugify } from './slugify';
+import type { Page } from '../repositories/page';
 
-export type PublicProject = Pick<
-  Project,
-  'title' | 'slug' | 'summary' | 'content' | 'featured' | 'repoUrl' | 'demoUrl' | 'publishedAt'
->;
-export type PublicProjectSummary = Omit<PublicProject, 'content'>;
-
-function toSummary(project: Project): PublicProjectSummary {
+function toSummary(project: Project): PublicProjectSummary<Date> {
   const { title, slug, summary, featured, repoUrl, demoUrl, publishedAt } = project;
   return { title, slug, summary, featured, repoUrl, demoUrl, publishedAt };
 }
@@ -27,12 +23,12 @@ export class ProjectService {
     private readonly now: () => Date = () => new Date(),
   ) {}
 
-  async listPublished({ featured, ...pagination }: PublicProjectsQuery): Promise<Page<PublicProjectSummary>> {
+  async listPublished({ featured, ...pagination }: PublicProjectsQuery): Promise<Page<PublicProjectSummary<Date>>> {
     const { items, total } = await this.projects.findPage({ status: 'PUBLISHED', featured }, pagination);
     return { items: items.map(toSummary), total };
   }
 
-  async getPublished(slug: string): Promise<PublicProject> {
+  async getPublished(slug: string): Promise<PublicProject<Date>> {
     const project = await this.projects.findBySlug(slug);
     // Même réponse qu'un slug inconnu, pour ne pas révéler l'existence d'un brouillon.
     if (project?.status !== 'PUBLISHED') throw new NotFoundError('Projet introuvable');

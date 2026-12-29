@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+/* light-dark() suit color-scheme : le mode sombre dépend du réglage du système. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: light-dark(#ffffff, #0b1220);
+  --color-panel: light-dark(#f5f7fb, #131c2e);
+  --color-line: light-dark(#d9dfea, #2a3650);
+  --color-control: light-dark(#75819a, #7283a5);
+  --color-ink: light-dark(#111a2e, #e8edf7);
+  --color-muted: light-dark(#4b5872, #a5b1c9);
+  --color-accent: light-dark(#1d4ed8, #93b4ff);
+  --color-accent-strong: light-dark(#1e3fae, #b7cdff);
+  --color-on-accent: light-dark(#ffffff, #0b1220);
+  --color-danger: light-dark(#b42318, #ff9c92);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* Contenu Markdown des projets : Tailwind retire les styles par défaut des balises. */
+@layer components {
+  .prose {
+    @apply leading-relaxed wrap-break-word;
+
+    > * + * {
+      @apply mt-4;
+    }
+    h2 {
+      @apply mt-8 text-2xl font-semibold;
+    }
+    h3 {
+      @apply mt-6 text-xl font-semibold;
+    }
+    a {
+      @apply text-accent underline underline-offset-4;
+    }
+    ul {
+      @apply list-disc pl-6;
+    }
+    ol {
+      @apply list-decimal pl-6;
+    }
+    code {
+      @apply rounded bg-panel px-1 py-0.5 text-sm;
+    }
+    pre {
+      @apply overflow-x-auto rounded-lg border border-line bg-panel p-4;
+    }
+    pre code {
+      @apply bg-transparent p-0;
+    }
+    blockquote {
+      @apply border-l-4 border-line pl-4 text-muted;
+    }
+    img {
+      @apply h-auto max-w-full rounded-lg;
+    }
+  }
+}

@@ -1,6 +1,7 @@
+import type { ErrorDetail } from '@portfolio/shared';
 import type { Request, RequestHandler, Response } from 'express';
 import type { z } from 'zod';
-import { ValidationError, type ErrorDetail } from '../errors/app-error';
+import { ValidationError } from '../errors/app-error';
 
 type Schemas = { body?: z.ZodType; params?: z.ZodType; query?: z.ZodType };
 type Input<S extends Schemas> = {

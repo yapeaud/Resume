@@ -1,7 +1,6 @@
+import { contactBody, idParams, messagesQuery, updateMessageBody } from '@portfolio/shared';
 import { validated } from '../middlewares/validated';
 import type { ContactService } from '../services/contact.service';
-import { idParams } from '../validators/common.validator';
-import { contactBody, messagesQuery, updateMessageBody } from '../validators/contact.validator';
 import { paginated } from './paginated';
 
 export function createContactController(contact: ContactService) {

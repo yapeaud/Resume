@@ -1,8 +1,8 @@
+import type { ContactInput, MessageStatus, MessagesQuery } from '@portfolio/shared';
 import type { ContactMessage } from '../../generated/prisma/client';
 import { NotFoundError } from '../errors/app-error';
 import type { ContactRepository } from '../repositories/contact.repository';
-import type { Page } from '../validators/common.validator';
-import type { ContactInput, MessagesQuery, MessageStatus } from '../validators/contact.validator';
+import type { Page } from '../repositories/page';
 
 export class ContactService {
   constructor(private readonly messages: ContactRepository) {}
