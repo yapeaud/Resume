@@ -30,7 +30,15 @@ export default async function setup(project: TestProject) {
       await client.end();
     }
   };
-  const drop = () => execute(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
+  const drop = async () => {
+    // Pas de WITH (FORCE) : cette option échoue si l'autovacuum de PostgreSQL visite la base,
+    // car seul un superutilisateur peut l'interrompre. On ne ferme que nos propres connexions.
+    await execute(
+      `SELECT pg_terminate_backend(pid) FROM pg_stat_activity
+       WHERE datname = '${name}' AND usename = current_user`,
+    );
+    await execute(`DROP DATABASE IF EXISTS "${name}"`);
+  };
 
   await execute(`CREATE DATABASE "${name}"`);
   try {

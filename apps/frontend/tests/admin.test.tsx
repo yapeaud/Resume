@@ -39,7 +39,7 @@ it('exige une connexion, puis affiche le tableau de bord et permet de se déconn
   await user.type(screen.getByLabelText('Mot de passe'), 'bon-mot-de-passe')
   await user.click(screen.getByRole('button', { name: 'Se connecter' }))
   await screen.findByRole('heading', { name: 'Tableau de bord' })
-  expect((await screen.findByText('Messages non lus')).nextElementSibling?.textContent).toBe('7')
+  expect((await screen.findByText('Messages non lus')).closest('dt')?.nextElementSibling?.textContent).toBe('7')
 
   await user.click(screen.getAllByRole('button', { name: 'Se déconnecter' })[0]!)
   await screen.findByRole('heading', { name: 'Connexion' })

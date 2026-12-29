@@ -1,5 +1,4 @@
-import type { ContactInput, MessageStatus, MessagesQuery } from '@portfolio/shared';
-import type { ContactMessage } from '../../generated/prisma/client';
+import type { ContactInput, MessageStatus, MessagesQuery, ReceivedMessage } from '@portfolio/shared';
 import { NotFoundError } from '../errors/app-error';
 import type { ContactRepository } from '../repositories/contact.repository';
 import type { Page } from '../repositories/page';
@@ -13,11 +12,11 @@ export class ContactService {
     await this.messages.create(message);
   }
 
-  list({ status, ...pagination }: MessagesQuery): Promise<Page<ContactMessage>> {
+  list({ status, ...pagination }: MessagesQuery): Promise<Page<ReceivedMessage<Date>>> {
     return this.messages.findPage({ status }, pagination);
   }
 
-  async updateStatus(id: string, status: MessageStatus): Promise<ContactMessage> {
+  async updateStatus(id: string, status: MessageStatus): Promise<ReceivedMessage<Date>> {
     const message = await this.messages.updateStatus(id, status);
     if (!message) throw new NotFoundError('Message introuvable');
     return message;

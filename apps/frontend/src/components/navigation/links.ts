@@ -11,5 +11,7 @@ export const publicLinks: NavItem[] = [
 
 export const adminLinks: NavItem[] = [
   { to: paths.admin, label: 'Tableau de bord', end: true },
+  { to: paths.adminProjects, label: 'Projets' },
+  { to: paths.messages, label: 'Messages' },
   { to: paths.home, label: 'Voir le site', end: true },
 ]

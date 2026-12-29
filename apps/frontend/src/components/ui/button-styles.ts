@@ -1,8 +1,9 @@
-export type ButtonVariant = 'primary' | 'secondary'
+export type ButtonVariant = 'primary' | 'secondary' | 'danger'
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-on-accent hover:bg-accent-strong',
   secondary: 'border border-line bg-page text-ink hover:bg-panel',
+  danger: 'border border-danger bg-page text-danger hover:bg-panel',
 }
 
 export const buttonClass = (variant: ButtonVariant) =>

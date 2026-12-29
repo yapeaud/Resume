@@ -1,19 +1,15 @@
 import type { PublicProject } from '@portfolio/shared'
-import Markdown, { type Components } from 'react-markdown'
 import { Link, useParams } from 'react-router-dom'
+import { MarkdownContent } from '../../components/ui/MarkdownContent'
 import { ExternalButtonLink } from '../../components/ui/Button'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { QueryResult } from '../../components/ui/QueryResult'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { useProject } from '../../hooks/useProjects'
 import { paths } from '../../routes/paths'
+import { formatDate } from '../../services/format'
 import { isStatus } from '../../services/http'
 import { NotFoundPage } from './NotFoundPage'
-
-const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
-
-// La page a déjà son h1 : un titre de niveau 1 dans le contenu devient un h2.
-const markdownComponents: Components = { h1: 'h2' }
 
 export function ProjectPage() {
   const { slug = '' } = useParams()
@@ -36,7 +32,7 @@ function ProjectDetails({ project }: { project: PublicProject }) {
       <PageHeader title={title} description={summary} />
       {publishedAt && (
         <p className="-mt-6 mb-8 text-sm text-muted">
-          Publié le <time dateTime={publishedAt}>{dateFormat.format(new Date(publishedAt))}</time>
+          Publié le <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
         </p>
       )}
       {(demoUrl || repoUrl) && (
@@ -49,9 +45,7 @@ function ProjectDetails({ project }: { project: PublicProject }) {
           {repoUrl && <ExternalButtonLink href={repoUrl}>Voir le code</ExternalButtonLink>}
         </div>
       )}
-      <div className="prose max-w-3xl">
-        <Markdown components={markdownComponents}>{content}</Markdown>
-      </div>
+      <MarkdownContent>{content}</MarkdownContent>
     </article>
   )
 }

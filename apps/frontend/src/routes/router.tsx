@@ -52,6 +52,22 @@ export const routes: RouteObject[] = [
                   Component: (await import('../pages/admin/DashboardPage')).DashboardPage,
                 }),
               },
+              {
+                path: paths.adminProjects,
+                lazy: async () => ({ Component: (await import('../pages/admin/AdminProjectsPage')).AdminProjectsPage }),
+              },
+              {
+                path: paths.newProject,
+                lazy: async () => ({ Component: (await import('../pages/admin/NewProjectPage')).NewProjectPage }),
+              },
+              {
+                path: paths.editProject(':id'),
+                lazy: async () => ({ Component: (await import('../pages/admin/EditProjectPage')).EditProjectPage }),
+              },
+              {
+                path: paths.messages,
+                lazy: async () => ({ Component: (await import('../pages/admin/MessagesPage')).MessagesPage }),
+              },
             ],
           },
         ],

@@ -1,4 +1,5 @@
 import type {
+  AdminProject,
   AdminProjectsQuery,
   CreateProjectInput,
   PublicProject,
@@ -35,17 +36,17 @@ export class ProjectService {
     return { ...toSummary(project), content: project.content };
   }
 
-  list({ status, ...pagination }: AdminProjectsQuery): Promise<Page<Project>> {
+  list({ status, ...pagination }: AdminProjectsQuery): Promise<Page<AdminProject<Date>>> {
     return this.projects.findPage({ status }, pagination);
   }
 
-  async get(id: string): Promise<Project> {
+  async get(id: string): Promise<AdminProject<Date>> {
     const project = await this.projects.findById(id);
     if (!project) throw new NotFoundError('Projet introuvable');
     return project;
   }
 
-  async create(input: CreateProjectInput): Promise<Project> {
+  async create(input: CreateProjectInput): Promise<AdminProject<Date>> {
     const slug = input.slug ?? slugify(input.title);
     if (!slug) {
       throw new ValidationError([
@@ -61,7 +62,7 @@ export class ProjectService {
   }
 
   /** Le slug ne suit pas le titre : le modifier casserait les liens déjà partagés. */
-  async update(id: string, input: UpdateProjectInput): Promise<Project> {
+  async update(id: string, input: UpdateProjectInput): Promise<AdminProject<Date>> {
     const current = await this.get(id);
     const isFirstPublication = input.status === 'PUBLISHED' && current.publishedAt === null;
     const updated = await this.projects.update(id, {
